@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galerie produits - Thème clair/sombre</title>
+  <style>
+    :root {
+      --bg-light: #f9f9f9;
+      --bg-dark: #121212;
+      --card-bg-light: #fff;
+      --card-bg-dark: #1e1e1e;
+      --text-light: #333;
+      --text-dark: #ddd;
+      --primary-color: #4A90E2;
+      --transition-speed: 0.3s;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    body.dark {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    .toggle-btn {
+      cursor: pointer;
+      background: var(--primary-color);
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: background-color var(--transition-speed);
+    }
+
+    .toggle-btn:hover {
+      background-color: #357ABD;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    .card {
+      background-color: var(--card-bg-light);
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 280px;
+      padding: 1rem;
+      transition: background-color var(--transition-speed), box-shadow var(--transition-speed), transform var(--transition-speed);
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeInUp 0.8s forwards;
+      animation-delay: var(--delay);
+    }
+
+    body.dark .card {
+      background-color: var(--card-bg-dark);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: inherit;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <button class="toggle-btn" id="themeToggle">Mode sombre</button>
+  </header>
+
+  <main class="gallery">
+    <article class="card" style="--delay: 0s;">
+      <img src="https://via.placeholder.com/280x160?text=Produit+1" alt="Produit 1" />
+      <h3>Produit 1</h3>
+      <p>Description courte du produit 1.</p>
+    </article>
+    <article class="card" style="--delay: 0.2s;">
+      <img src="https://via.placeholder.com/280x160?text=Produit+2" alt="Produit 2" />
+      <h3>Produit 2</h3>
+      <p>Description courte du produit 2.</p>
+    </article>
+    <article class="card" style="--delay: 0.4s;">
+      <img src="https://via.placeholder.com/280x160?text=Produit+3" alt="Produit 3" />
+      <h3>Produit 3</h3>
+      <p>Description courte du produit 3.</p>
+    </article>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    const body = document.body;
+
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('dark');
+
+      if(body.classList.contains('dark')) {
+        toggleBtn.textContent = 'Mode clair';
+      } else {
+        toggleBtn.textContent = 'Mode sombre';
+      }
+    });
+  </script>
+</body>
+</html>
